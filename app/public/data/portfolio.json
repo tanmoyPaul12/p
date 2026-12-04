@@ -1,0 +1,625 @@
+{
+  "site": {
+    "name": "Tanmoy Paul",
+    "url": "https://tanmoypaul12.github.io/",
+    "location": "Agartala, India",
+    "email": "tanmoy01paul@gmail.com",
+    "github": "https://github.com/tanmoyPaul12",
+    "linkedin": "https://www.linkedin.com/in/tanmoy-li/",
+    "resume": "/assests/Tanmoy_Paul_Resume.pdf",
+    "source": "https://github.com/tanmoyPaul12/tanmoypaul12.github.io"
+  },
+  "intro": {
+    "tagline": [
+      "I enjoy building scalable systems",
+      "and working on backend infra,",
+      "with strong focus on",
+      "reliability & performance."
+    ],
+    "now": "3rd Year CS student building full-stack scalable systems.",
+    "affiliations": [
+      {
+        "org": "ICFAI University",
+        "what": "B.Tech in CSE · CGPA 8.5",
+        "when": "Aug 2024 – Jul 2028"
+      },
+      {
+        "org": "NIC, West Tripura",
+        "what": "SDE Intern",
+        "when": "May – Aug 2026"
+      },
+      {
+        "org": "Apache Software Foundation",
+        "what": "Open Source Contributor"
+      }
+    ],
+    "summary": "I'm a third-year B.Tech Computer Science student who builds and ships production-ready software from the ground up—combining full-stack development with AI to create useful, user-focused products. Right now, I'm deep into full-stack development and system design."
+  },
+  "signalFigure": {
+    "title": "Social welfare API → serve",
+    "caption": "Illustration of the Empire Foundation request pipeline.",
+    "stages": [
+      {
+        "name": "Request",
+        "detail": "Blood, food, clothing or emergency aid"
+      },
+      {
+        "name": "Validate",
+        "detail": "Express middleware & input checks"
+      },
+      {
+        "name": "Persist",
+        "detail": "MongoDB user & service records"
+      },
+      {
+        "name": "Coordinate",
+        "detail": "Centralized non-profit dispatch"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "online-marriage-registration",
+      "title": "Online Marriage Registration & Management System",
+      "subtitle": "Official government platform for online marriage certificate applications",
+      "context": "NIC, West Tripura · SDE Intern · May – Aug 2026",
+      "status": {
+        "label": "Complete",
+        "tone": "done"
+      },
+      "problem": "Citizens previously had to apply for marriage certificates offline in person, creating long queues and manual paperwork at government offices.",
+      "contribution": "Built the official government web platform from scratch during my 2nd-year SDE internship under NIC, West Tripura.",
+      "built": "An official government web application built from scratch so citizens can submit marriage registration applications online and only visit the office for document verification and certificate collection.",
+      "evidence": "Delivered during the May – Aug 2026 SDE internship under NIC, West Tripura.",
+      "tools": [
+        "Full-Stack Web",
+        "Backend APIs",
+        "Database Design",
+        "System Architecture"
+      ],
+      "cover": "empire-foundation",
+      "visual": "speech",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Apply Online",
+            "detail": "Applicants fill out marriage registration details and submit required documents online."
+          },
+          {
+            "name": "Validate",
+            "detail": "Server-side validation checks applicant data and assigns a tracking reference."
+          },
+          {
+            "name": "Schedule",
+            "detail": "Citizens visit the office only for in-person verification rather than initial filing."
+          },
+          {
+            "name": "Issue",
+            "detail": "Verified records move to final approval and marriage certificate collection."
+          }
+        ],
+        "mine": [
+          "Built the official government web platform from scratch under NIC, West Tripura.",
+          "Digitized the end-to-end application workflow to replace the earlier offline filing process."
+        ],
+        "evaluation": "Built for NIC, West Tripura during the May – Aug 2026 internship; internal government metrics are not public.",
+        "limitations": [
+          "In-person office visit is still required for final verification and certificate collection.",
+          "Source code and internal deployment details are private."
+        ]
+      },
+      "links": [],
+      "privateNote": "Official government project built under NIC, West Tripura (source private)."
+    },
+    {
+      "id": "social-issues",
+      "title": "Social Issues",
+      "subtitle": "Details coming soon",
+      "context": "Full-stack project · 2026",
+      "status": {
+        "label": "In progress",
+        "tone": "progress"
+      },
+      "problem": "Full problem statement and project details will be added soon.",
+      "contribution": "Project details and technical breakdown are being documented.",
+      "built": "A full-stack project focused on addressing social issues. Full architecture, features, and technical details will be shared here soon.",
+      "evidence": "Case study and project details will be updated soon.",
+      "tools": [
+        "Full-Stack"
+      ],
+      "cover": "queen-puzzle",
+      "visual": "cv",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Scope",
+            "detail": "Project overview and architecture notes are being finalized."
+          },
+          {
+            "name": "Build",
+            "detail": "Core implementation details and stack breakdown will be added soon."
+          },
+          {
+            "name": "Review",
+            "detail": "Evaluation notes and key learnings will be documented here."
+          },
+          {
+            "name": "Publish",
+            "detail": "Repository and live links will be attached once ready."
+          }
+        ],
+        "mine": [
+          "Project details will be shared soon."
+        ],
+        "evaluation": "Case study details and evaluation are pending publication.",
+        "limitations": [
+          "Full write-up and links are not yet published."
+        ]
+      },
+      "links": [],
+      "privateNote": "Details will be shared soon."
+    },
+    {
+      "id": "dynamic-mis-reporting",
+      "title": "Dynamic MIS Reporting",
+      "subtitle": "Details coming soon",
+      "context": "Backend & Reporting · 2026",
+      "status": {
+        "label": "In progress",
+        "tone": "progress"
+      },
+      "problem": "Full problem statement and project details will be added soon.",
+      "contribution": "Project details and technical breakdown are being documented.",
+      "built": "A dynamic Management Information System (MIS) reporting solution. Full architecture, query design, and technical details will be shared here soon.",
+      "evidence": "Case study and project details will be updated soon.",
+      "tools": [
+        "Backend",
+        "SQL",
+        "Reporting"
+      ],
+      "cover": "rogue-game",
+      "visual": "learn",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Ingest",
+            "detail": "Project overview and data pipeline notes are being finalized."
+          },
+          {
+            "name": "Query",
+            "detail": "Dynamic report generation details will be documented soon."
+          },
+          {
+            "name": "Format",
+            "detail": "Export and summary formatting details will be added here."
+          },
+          {
+            "name": "Publish",
+            "detail": "Evaluation notes and links will be attached once ready."
+          }
+        ],
+        "mine": [
+          "Project details will be shared soon."
+        ],
+        "evaluation": "Case study details and evaluation are pending publication.",
+        "limitations": [
+          "Full write-up and links are not yet published."
+        ]
+      },
+      "links": [],
+      "privateNote": "Details will be shared soon."
+    },
+    {
+      "id": "empire-foundation",
+      "title": "Empire Foundation",
+      "subtitle": "Backend-driven social welfare coordination platform",
+      "context": "Non-profit platform · Node.js & MongoDB · 2026",
+      "status": {
+        "label": "In progress",
+        "tone": "progress"
+      },
+      "problem": "Coordinating blood donations, food sharing, clothing drives, and emergency aid manually makes non-profit response slow and fragmented.",
+      "contribution": "Designed and built the RESTful APIs and MongoDB data layer for user and service request management.",
+      "built": "A centralized backend platform using Node.js and Express with MongoDB. Users can request and offer services across blood donation, food sharing, clothing donation, and emergency assistance through structured REST endpoints.",
+      "evidence": "Active development with RESTful endpoints for user accounts and multi-category service requests.",
+      "tools": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JavaScript",
+        "REST APIs"
+      ],
+      "cover": "empire-foundation",
+      "visual": "rag",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Onboard",
+            "detail": "Users register and authenticate to request or offer community assistance."
+          },
+          {
+            "name": "Categorize",
+            "detail": "Requests are structured across blood donation, food sharing, clothing, and emergency aid."
+          },
+          {
+            "name": "API Layer",
+            "detail": "Express.js RESTful APIs validate payloads and route requests cleanly."
+          },
+          {
+            "name": "Persist",
+            "detail": "MongoDB stores user profiles, availability, and active service requests."
+          },
+          {
+            "name": "Coordinate",
+            "detail": "Centralized records help the non-profit track and fulfill requests faster."
+          }
+        ],
+        "mine": [
+          "Architected and implemented the RESTful APIs using Node.js and Express.",
+          "Designed MongoDB schemas for managing user data and multi-category service requests."
+        ],
+        "evaluation": "Currently in active development for a non-profit organization; production metrics are not yet recorded.",
+        "limitations": [
+          "Platform is still under active development.",
+          "Public live deployment link is not yet published."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub profile",
+          "href": "https://github.com/tanmoyPaul12"
+        }
+      ]
+    }
+  ],
+  "archiveProjects": [
+    {
+      "id": "git-tracker",
+      "title": "Git Tracker",
+      "subtitle": "Visualizing and analyzing public GitHub commit history",
+      "context": "Frontend web app · GitHub API · 2025",
+      "status": {
+        "label": "Live demo",
+        "tone": "live"
+      },
+      "problem": "Raw git logs and repository pages make it hard to quickly inspect commit frequency and activity patterns across public repositories.",
+      "contribution": "Built the web application, GitHub API integration, and dynamic commit insights UI.",
+      "built": "A responsive web application powered by the GitHub REST API. It fetches commit history for any public repository, computes commit statistics, and renders an interactive timeline and insights view in vanilla JavaScript.",
+      "evidence": "Deployed on GitHub Pages with live public repository lookup.",
+      "tools": [
+        "JavaScript",
+        "GitHub API",
+        "HTML5",
+        "CSS3"
+      ],
+      "cover": "git-tracker",
+      "visual": "speech",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Query",
+            "detail": "User enters a public GitHub username and repository name."
+          },
+          {
+            "name": "Fetch",
+            "detail": "Calls the GitHub REST API to retrieve commit history and metadata."
+          },
+          {
+            "name": "Aggregate",
+            "detail": "Processes commit timestamps, authors, and message counts."
+          },
+          {
+            "name": "Render",
+            "detail": "Dynamically updates the DOM with commit statistics and an interactive insights UI."
+          }
+        ],
+        "mine": [
+          "Implemented real-time GitHub API data fetching and error handling.",
+          "Built dynamic DOM rendering and commit statistics tracking across desktop and mobile viewports."
+        ],
+        "evaluation": "Live and usable on GitHub Pages for any public repository within GitHub’s unauthenticated API rate limits.",
+        "limitations": [
+          "Supports public repositories only (unauthenticated GitHub API rate limits apply).",
+          "No server-side caching layer."
+        ]
+      },
+      "links": [
+        {
+          "label": "Live demo",
+          "href": "https://tanmoypaul12.github.io/Github-Commit/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/tanmoyPaul12"
+        }
+      ]
+    },
+    {
+      "id": "queen-puzzle",
+      "title": "Queen-Puzzle",
+      "subtitle": "Interactive N-Queens visualizer with backtracking",
+      "context": "Algorithms & TypeScript · 2025",
+      "status": {
+        "label": "Complete",
+        "tone": "done"
+      },
+      "problem": "Recursive backtracking algorithms like N-Queens are difficult to reason about without seeing how board states are explored and validated.",
+      "contribution": "Built the TypeScript backtracking engine, state management, and real-time board visualization.",
+      "built": "An interactive N-Queens puzzle solver and validator written in TypeScript. It visualizes queen placements on the board in real time, validates conflicts across rows, columns, and diagonals, and computes valid solutions via backtracking.",
+      "evidence": "Complete interactive TypeScript implementation with real-time solution validation.",
+      "tools": [
+        "TypeScript",
+        "Algorithms",
+        "Backtracking",
+        "State Management"
+      ],
+      "cover": "queen-puzzle",
+      "visual": "cv",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Configure",
+            "detail": "Select board size N and initialize an empty grid state."
+          },
+          {
+            "name": "Place",
+            "detail": "Place queens interactively or step through automated placement."
+          },
+          {
+            "name": "Validate",
+            "detail": "Check row, column, and diagonal conflicts in real time."
+          },
+          {
+            "name": "Backtrack",
+            "detail": "Prune invalid branches and backtrack until valid N-Queen solutions are found."
+          }
+        ],
+        "mine": [
+          "Implemented the backtracking solver and conflict-validation logic in TypeScript.",
+          "Optimized board state management for responsive real-time visualization."
+        ],
+        "evaluation": "Built to strengthen recursion and algorithmic problem-solving; no formal benchmark suite published.",
+        "limitations": [
+          "Large board sizes increase backtracking search space exponentially."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub profile",
+          "href": "https://github.com/tanmoyPaul12"
+        }
+      ]
+    },
+    {
+      "id": "rogue-game",
+      "title": "Rogue Game",
+      "subtitle": "Terminal-based rogue-style game in C++",
+      "context": "Systems & OOP · C++ · 2025",
+      "status": {
+        "label": "Complete",
+        "tone": "done"
+      },
+      "problem": "Building real-time interactive simulations in a terminal requires clean object-oriented state, collision handling, and a deterministic game loop.",
+      "contribution": "Designed and coded the C++ game loop, grid mechanics, entity classes, and collision detection.",
+      "built": "A terminal-based rogue-style game in C++ featuring grid-based movement, enemy interactions, and real-time collision detection structured around object-oriented design principles.",
+      "evidence": "Complete C++ terminal game with real-time loop, enemy AI interactions, and grid collision.",
+      "tools": [
+        "C++",
+        "OOP",
+        "Game Loop",
+        "Terminal UI"
+      ],
+      "cover": "rogue-game",
+      "visual": "learn",
+      "caseStudy": {
+        "steps": [
+          {
+            "name": "Grid",
+            "detail": "Initializes the 2D terminal map with walls, player, and enemy entities."
+          },
+          {
+            "name": "Input",
+            "detail": "Reads player movement commands within the real-time game loop."
+          },
+          {
+            "name": "Simulate",
+            "detail": "Updates enemy positions and evaluates entity interactions."
+          },
+          {
+            "name": "Collide",
+            "detail": "Runs grid-based collision detection against boundaries and enemies."
+          },
+          {
+            "name": "Render",
+            "detail": "Redraws the terminal frame for continuous gameplay."
+          }
+        ],
+        "mine": [
+          "Implemented object-oriented entity hierarchies, game loop logic, and collision detection in C++."
+        ],
+        "evaluation": "Created to explore systems programming and OOP; tested through interactive terminal gameplay.",
+        "limitations": [
+          "Runs in a terminal environment without a graphical window."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub profile",
+          "href": "https://github.com/tanmoyPaul12"
+        }
+      ]
+    }
+  ],
+  "moreWork": [
+    {
+      "title": "Apache Software Foundation (Open Source)",
+      "body": "Fixed empty meta description issue in the ASF website by updating the base template to fall back to a site-wide description when page metadata was missing.",
+      "context": "Open source · Feb 2026",
+      "href": "https://github.com/tanmoyPaul12"
+    },
+    {
+      "title": "Universal App Opener (Open Source)",
+      "body": "Implemented deep-link support for Meta Threads and Snapchat with username extraction, Android intents, iOS custom schemes, and secure web fallbacks.",
+      "context": "Open source · Jan 2026",
+      "href": "https://github.com/tanmoyPaul12"
+    },
+    {
+      "title": "Apache GraphAr (Open Source)",
+      "body": "Enhanced CMake installation and export logic for Windows distribution; resolved conflicting install rules and validated builds with MSVC, vcpkg, and Apache Arrow.",
+      "context": "Open source · Dec 2025",
+      "href": "https://github.com/tanmoyPaul12"
+    }
+  ],
+  "education": [
+    {
+      "org": "ICFAI University, Agartala",
+      "role": "B.Tech, Computer Science & Engineering · CGPA 8.5",
+      "when": "Aug 2024 – Jul 2028"
+    }
+  ],
+  "experiences": [
+    {
+      "company": "NIC, West Tripura",
+      "role": "SDE Intern",
+      "period": "May 2026 – August 2026",
+      "location": "Agartala (On-Site)",
+      "current": false,
+      "tools": [
+        "Full-Stack Web",
+        "Backend APIs",
+        "Database Design",
+        "System Architecture"
+      ],
+      "highlights": [
+        "Built the Online Marriage Registration & Management System, an official government web platform developed from scratch under NIC, West Tripura.",
+        "Digitized the end-to-end marriage certificate application workflow so citizens can apply online and only visit the office for verification and certificate collection."
+      ]
+    }
+  ],
+  "skillGroups": [
+    {
+      "name": "Languages",
+      "items": [
+        "C++",
+        "Java",
+        "JavaScript",
+        "TypeScript"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "items": [
+        "React",
+        "Tailwind CSS",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "Backend & Data",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Tools & Platforms",
+      "items": [
+        "Docker",
+        "Git",
+        "Vercel",
+        "AWS"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "year": "2024",
+      "station": 0,
+      "kind": "Start",
+      "title": "B.Tech, Computer Science & Engineering",
+      "org": "ICFAI University, Agartala · Aug 2024 – Jul 2028",
+      "points": [
+        "Started undergraduate studies in Computer Science & Engineering (current CGPA: 8.5).",
+        "Built StudySync to sharpen responsive web design and modern CSS Grid/Flexbox fundamentals."
+      ]
+    },
+    {
+      "year": "2025",
+      "station": 1,
+      "kind": "Frontend",
+      "title": "Frontend & API Projects",
+      "org": "Git Tracker · QuoteGenerator · EcoTrack",
+      "points": [
+        "Built Git Tracker using the GitHub REST API to visualize and analyze public repository commit history.",
+        "Created QuoteGenerator with Twitter Web Intent integration and EcoTrack for carbon footprint visualization."
+      ]
+    },
+    {
+      "year": "2025",
+      "station": 2,
+      "kind": "Algorithms",
+      "title": "Algorithms & Systems Foundations",
+      "org": "Queen-Puzzle · Rogue Game",
+      "points": [
+        "Implemented Queen-Puzzle in TypeScript with real-time N-Queens backtracking visualization.",
+        "Developed a terminal-based Rogue Game in C++ with OOP entity design, game loop, and collision detection."
+      ]
+    },
+    {
+      "year": "Dec 2025",
+      "station": 3,
+      "kind": "Open Source",
+      "title": "Apache GraphAr",
+      "org": "Open Source Contribution · Dec 2025",
+      "points": [
+        "Enhanced CMake installation and export logic to improve cross-platform library distribution on Windows.",
+        "Resolved conflicting install rules and validated the build/install workflow using MSVC, vcpkg, and Apache Arrow."
+      ]
+    },
+    {
+      "year": "Jan – Feb 2026",
+      "station": 4,
+      "kind": "Systems",
+      "title": "Universal App Opener & Apache Software Foundation",
+      "org": "Open Source Contributions · 2026",
+      "points": [
+        "Added deep-link support for Meta Threads and Snapchat in Universal App Opener (Android intents, iOS custom schemes, web fallbacks).",
+        "Fixed empty meta description handling in the Apache Software Foundation website base template."
+      ]
+    },
+    {
+      "year": "May – Aug 2026",
+      "station": 5,
+      "kind": "Internship",
+      "title": "SDE Intern — NIC, West Tripura",
+      "org": "Online Marriage Registration & Management System · Official Government Platform",
+      "points": [
+        "Built an official government website from scratch during my 2nd year under NIC, West Tripura.",
+        "Digitized the marriage certificate application workflow so citizens can apply online and only visit the office for verification and certificate collection."
+      ]
+    },
+    {
+      "year": "2026",
+      "station": 5,
+      "kind": "Full-Stack",
+      "title": "Empire Foundation",
+      "org": "Social Welfare Platform · Node.js, Express, MongoDB",
+      "points": [
+        "Developing a backend-driven social welfare platform for blood donation, food sharing, clothing donation, and emergency assistance.",
+        "Building RESTful APIs with Node.js and Express backed by MongoDB for user and service request coordination."
+      ]
+    }
+  ],
+  "now": [
+    {
+      "label": "Building",
+      "text": "A music discovery and exploration startup — currently in early development."
+    },
+    {
+      "label": "DSA",
+      "text": "Solved 155 problems on LeetCode (@tp01) — 68 Easy · 76 Medium · 11 Hard."
+    }
+  ]
+}

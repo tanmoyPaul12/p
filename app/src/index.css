@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* Only scan the app source for class names: not the art generator, the images, or the build output. */
+@source not "../../scripts";
+@source not "../public/images";
+@source not "../../images";
+@source not "../../static";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Dark first, high contrast. Every token below is live: the design tokens (footer, ⌘K) and the
+   text-size toggle change data-* attributes on <html>, and these variables follow. */
+@theme {
+  --color-bg: #0a0a0b;
+  --color-card: #121214;
+  --color-fg: #f4f4f2;
+  --color-soft: #cfcfd3;
+  --color-mute: #9a9aa2;    /* lowest tone allowed for text */
+  --color-line: #222226;
+  --color-line-strong: #36363c;
+  --color-chip: #18181b;
+  --color-progress: #ebbd5f;
+  --color-progress-soft: #2b2312;
+  --color-live: #86d39b;
+  --color-live-soft: #132a1a;
+  --color-accent: var(--acc);
+  --color-accent-ink: var(--acc-ink);
+  --color-accent-soft: color-mix(in oklab, var(--acc) 16%, var(--color-bg));
+
+  --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Bricolage Grotesque Variable", var(--font-sans);   /* headings: always Bricolage */
+}
+
+@layer base {
+  :root {
+    --acc: #8e9cff;
+    --acc-ink: #0a0a0b;
+    --space: 1;
+    --header-h: 5.875rem;   /* top bar height; TopBar.tsx keeps it exact (two rows on phones) */
+    --r: 18px;
+    --r-sm: 10px;
+    /* Motion: one easing and two durations for every hover, focus and state change. */
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --dur: .18s;
+    --dur-slow: .5s;
+    /* Journey landscape (see Landscape.tsx). */
+    --sc-top: #2a2b31; --sc-left: #1e1f24; --sc-right: #16171b; --sc-edge: rgb(244 244 242 / .28);
+    --sc-ground: #17181c; --sc-ground-left: #111215; --sc-ground-right: #0d0e10; --sc-grid: #23242a;
+    --sc-mute: #55565e; --sc-shadow: rgb(0 0 0 / .45);
+    color-scheme: dark;
+  }
+  :root[data-accent="ember"] { --acc: #ff9157; }
+  :root[data-accent="moss"] { --acc: #6fdc9a; }
+  :root[data-accent="rose"] { --acc: #ff86bd; }
+  :root[data-accent="mono"] { --acc: #f4f4f2; }
+
+  :root[data-theme="light"] {
+    --color-bg: #f7f7f4;
+    --color-card: #ffffff;
+    --color-fg: #121214;
+    --color-soft: #3c3c43;
+    --color-mute: #64646c;
+    --color-line: #e2e2dc;
+    --color-line-strong: #cbcbc4;
+    --color-chip: #eeeee9;
+    --color-progress: #8a5300;
+    --color-progress-soft: #fbf1dc;
+    --color-live: #1f6b38;
+    --color-live-soft: #e3f3e7;
+    --acc: #2340ff;
+    --acc-ink: #ffffff;
+    --sc-top: #fbfbf9; --sc-left: #e4e4df; --sc-right: #cfcfc8; --sc-edge: rgb(42 42 48 / .35);
+    --sc-ground: #ecece7; --sc-ground-left: #e0e0da; --sc-ground-right: #cfcfc8; --sc-grid: #dcdcd6;
+    --sc-mute: #b3b3ab; --sc-shadow: rgb(20 20 40 / .07);
+    color-scheme: light;
+  }
+  :root[data-theme="light"][data-accent="ember"] { --acc: #c2410c; }
+  :root[data-theme="light"][data-accent="moss"] { --acc: #15803d; }
+  :root[data-theme="light"][data-accent="rose"] { --acc: #be185d; }
+  :root[data-theme="light"][data-accent="mono"] { --acc: #121214; }
+
+  :root[data-density="compact"] { --space: .7; }
+  :root[data-density="airy"] { --space: 1.35; }
+  :root[data-radius="none"] { --r: 0px; --r-sm: 0px; }
+  :root[data-radius="round"] { --r: 32px; --r-sm: 999px; }
+  :root[data-text="lg"] { font-size: 112.5%; }
+
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  html, body { overflow-x: clip; }
+  body { min-height: 100svh; background: var(--color-bg); }
+  ::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  a { text-decoration: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (min-width: 48rem) { :root { --header-h: 3.5rem; } }
+  [id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+}
+
+@layer components {
+  .link { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
+  .link:hover { text-decoration-color: var(--color-accent); }
+  /* On touch screens, a taller tap area (inline padding doesn't change the line height). */
+  @media (pointer: coarse) { .link { padding-block: .25rem; } }
+  .sec { padding-block: calc(var(--space) * 5.5rem); }
+  .pad { padding: calc(var(--space) * 1.5rem); }
+  .kbd { font-family: var(--font-mono); font-size: .6875rem; line-height: 1; padding: 3px 5px; border-radius: 5px; border: 1px solid var(--color-line-strong); color: var(--color-mute); }
+  .eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .02em; color: var(--color-mute); }
+  .chip { border-radius: var(--r-sm); }
+
+  /* Type scale. Display sizes follow the viewport; everything below ~32px is rem-based so the Aa
+     control scales it (tests/e2e/regressions.spec.ts, B1). */
+  .t-kicker { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-mute); }
+  .t-display { font-family: var(--font-display); font-weight: 600; font-size: clamp(3rem, min(1.6rem + 6vw, 12.5svh), 6.5rem); line-height: .9; letter-spacing: -.045em; }
+  .t-headline { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem); line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; }
+  .t-section { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem); line-height: 1; letter-spacing: -.03em; }
+  .t-lead { font-size: 1.0625rem; line-height: 1.65; color: var(--color-soft); }
+
+  /* Surfaces: one quiet card style, set apart by a hairline, not a shadow. */
+  .surface { background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--r); }
+
+  /* Buttons: same height, radius, hover and focus everywhere. */
+  .btn { display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; padding-inline: 1rem; border: 1px solid transparent; border-radius: var(--r-sm); font-size: .9375rem; font-weight: 500; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  .btn-primary { background: var(--color-fg); color: var(--color-bg); }
+  .btn-primary:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+  .btn-secondary { border-color: var(--color-line-strong); color: var(--color-fg); }
+  .btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .btn-arrow { display: inline-block; transition: transform var(--dur) var(--ease); }
+  .btn-sm { height: 2.25rem; padding-inline: .75rem; font-size: .8125rem; }
+  .btn:disabled { opacity: .45; pointer-events: none; }
+
+  /* Lab: one look for every experiment's inputs, outputs and notes. */
+  .lab-out { background: var(--color-bg); border: 1px solid var(--color-line); border-radius: var(--r-sm); }
+  .lab-label { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-mute); }
+  .lab-field { width: 100%; background: var(--color-bg); border: 1px solid var(--color-line-strong); border-radius: var(--r-sm); padding: .5rem .75rem; font-size: .9375rem; color: var(--color-fg); transition: border-color var(--dur) var(--ease); }
+  .lab-field:hover { border-color: var(--color-mute); }
+  .lab-field:focus-visible { border-color: var(--color-accent); }
+  /* The narrowest phones (under 360px): slightly smaller buttons without arrows, so two fit on a row. */
+  @media (max-width: 22.4375rem) {
+    .btn { padding-inline: .8125rem; font-size: .875rem; }
+    .btn-arrow { display: none; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover .btn-arrow, .btn:focus-visible .btn-arrow { transform: translateX(3px); }
+  .btn:active { transform: translateY(1px); }
+}
+
+/* ---- Hero ------------------------------------------------------------------------------------ */
+
+/* Each letter of the name takes the accent on hover and lets it go slowly. */
+.ltr { display: inline-block; transition: color 1.2s ease, transform var(--dur-slow) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .ltr:hover { color: var(--color-accent); transition-duration: 0s, .15s; transform: translateY(-.04em); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ltr-in { animation: ltr-in .7s cubic-bezier(.2, .9, .3, 1) both; animation-delay: calc(var(--i) * 28ms + 80ms); }
+  .rise { animation: rise .7s cubic-bezier(.25, 1, .5, 1) both; animation-delay: var(--d, 0ms); }
+}
+@keyframes ltr-in { from { opacity: 0; transform: translateY(.35em); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* Neutral until you hover or focus it, then in colour with a small tilt. */
+.avatar img { filter: grayscale(1) contrast(1.05); transition: filter .5s ease, transform .5s cubic-bezier(.25, 1, .5, 1); }
+.avatar:hover img, .avatar:focus-visible img { filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .avatar:hover img, .avatar:focus-visible img { transform: rotate(-3deg) scale(1.03); }
+}
+.avatar .smile { opacity: 0; transform: scale(.6) rotate(-20deg); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.avatar:hover .smile, .avatar:focus-visible .smile { opacity: 1; transform: none; }
+
+.dot-grid { background-image: radial-gradient(color-mix(in oklab, var(--color-fg) 9%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+
+
+/* Hero figure: one slow playhead sweep, and the four pipeline stages taking turns. At rest (reduced
+   motion, or if animation never starts) the playhead waits mid-clip and every stage reads normally. */
+.signal-head { transform: translateX(240px); }
+@media (prefers-reduced-motion: no-preference) {
+  .signal-head { animation: sweep 9s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .signal-stage { animation: stage 9s ease-in-out infinite; animation-delay: calc(var(--k) * 2.25s); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-arc { animation: arc 1.9s ease-out infinite; animation-delay: calc(var(--k) * .25s); }
+  .signal-train { animation: bob .8s ease-in-out infinite alternate; }
+  .signal-text { animation: txt 9s linear infinite; animation-delay: var(--t); opacity: 0; }
+}
+@keyframes arc { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(1px); } }
+@keyframes txt { 0%, 1% { opacity: 0; } 5%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes sweep { from { transform: translateX(0); } to { transform: translateX(480px); } }
+@keyframes stage { 0%, 22% { background-color: var(--color-accent-soft); } 25%, 100% { background-color: var(--color-card); } }
+
+/* ---- Reveal on scroll --------------------------------------------------------------------------
+   Progressive: nothing is hidden until JS has marked what's already on screen and added
+   .reveal-on, so content is never stuck invisible. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on [data-reveal] { transition: opacity .6s cubic-bezier(.25, 1, .5, 1), transform .6s cubic-bezier(.25, 1, .5, 1); transition-delay: var(--reveal-delay, 0ms); }
+  .reveal-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(14px); }
+}
+
+/* ---- Work ------------------------------------------------------------------------------------- */
+.cover img { transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.nudge { display: inline-block; transition: transform .2s cubic-bezier(.25, 1, .5, 1); }
+.project:focus-within .cover { outline: 1px solid var(--color-line-strong); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project:hover .cover img { transform: scale(1.035); }
+  .link:hover .nudge, .link:focus-visible .nudge { transform: translate(2px, -2px); }
+}
+
+/* ---- Project diagrams (ProjectVisual.tsx) ------------------------------------------------------
+   At rest (reduced motion, or before animating) each diagram shows its final state: chunks
+   retrieved, the answer written, the person inside the zone and flagged. The vote highlight in the
+   speech diagram only exists while moving. Loops pause off screen ([data-loop]). */
+.pv-scan { opacity: 0; }
+.pv-scene { opacity: 0; }
+.pv-scene:last-of-type { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .pv-hit { animation: pv-hit 6s var(--ease) infinite; }
+  .pv-line { animation: pv-line 6s ease-out infinite; }
+  .pv-scan { animation: pv-scan 4.2s ease-in-out infinite; }
+  .pv-scene { animation: pv-scene 12s ease-in-out infinite both; }
+  .pv-walk { animation: pv-walk 7s cubic-bezier(.4, 0, .3, 1) infinite; }
+  .pv-box { animation: pv-box 7s step-end infinite; }
+  .pv-feet { animation: pv-feet 7s step-end infinite; }
+  .pv-tag, .pv-alert { animation: pv-show 7s step-end infinite; }
+}
+@keyframes pv-scene { 0%, 1% { opacity: 0; } 4%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+@keyframes pv-hit { 0%, 8% { opacity: .25; } 18%, 100% { opacity: 1; } }
+@keyframes pv-line { 0%, 12% { opacity: .15; } 22%, 100% { opacity: 1; } }
+@keyframes pv-scan { 0% { opacity: 0; } 4%, 13% { opacity: 1; } 17%, 100% { opacity: 0; } }
+@keyframes pv-walk { 0% { transform: translateX(-120px); } 55%, 100% { transform: translateX(0); } }
+@keyframes pv-box { 0% { stroke: var(--color-mute); } 24% { stroke: var(--color-accent); } }
+@keyframes pv-feet { 0% { fill: var(--color-fg); } 24% { fill: var(--color-accent); } }
+@keyframes pv-show { 0% { opacity: 0; } 24% { opacity: 1; } }
+
+/* Pipeline diagram: the route is drawn with the pen (dash offset), the words wipe in a line at a
+   time, the two stages light up in turn. At rest everything is simply there. One 11 s loop. */
+.sp-route { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-route { animation: sp-route 11s ease-in-out infinite both; }
+  .sp-n1 { animation: sp-n1 11s linear infinite both; }
+  .sp-n2 { animation: sp-n2 11s linear infinite both; }
+  .sp-line { animation-duration: 11s; animation-iteration-count: infinite; animation-fill-mode: both; animation-timing-function: steps(7, end); }
+  .sp-l1 { animation-name: sp-l1; }
+  .sp-l2 { animation-name: sp-l2; }
+  .sp-l3 { animation-name: sp-l3; }
+}
+@keyframes sp-route { 0%, 3% { stroke-dashoffset: 1; opacity: 1; } 40%, 94% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sp-n1 { 0%, 10% { fill: var(--color-bg); } 14%, 24% { fill: var(--color-accent-soft); } 28%, 100% { fill: var(--color-bg); } }
+@keyframes sp-n2 { 0%, 24% { fill: var(--color-bg); } 28%, 38% { fill: var(--color-accent-soft); } 42%, 100% { fill: var(--color-bg); } }
+@keyframes sp-l1 { 0%, 40% { clip-path: inset(-3px 100% -3px 0); opacity: 1; } 54%, 94% { clip-path: inset(-3px 0 -3px 0); opacity: 1; } 98%, 100% { clip-path: inset(-3px 0 -3px 0); opacity: 0; } }
+@keyframes sp-l2 { 0%, 54% { clip-path: inset(-3px 100% -3px 0); opacity: 1; } 67%, 94% { clip-path: inset(-3px 0 -3px 0); opacity: 1; } 98%, 100% { clip-path: inset(-3px 0 -3px 0); opacity: 0; } }
+@keyframes sp-l3 { 0%, 67% { clip-path: inset(-3px 100% -3px 0); opacity: 1; } 79%, 94% { clip-path: inset(-3px 0 -3px 0); opacity: 1; } 98%, 100% { clip-path: inset(-3px 0 -3px 0); opacity: 0; } }
+
+/* Case studies (CaseStudy.tsx): the disclosure marker turns, the body fades in. */
+.case > summary { list-style: none; }
+.case > summary::-webkit-details-marker { display: none; }
+.case-mark { transition: transform var(--dur) var(--ease); }
+.case[open] .case-mark { transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .case[open] > .case-body { animation: rise .35s var(--ease) both; }
+}
+
+/* ---- Journey landscape ------------------------------------------------------------------------ */
+.scape .bx polygon { stroke: var(--sc-edge); stroke-width: 1; stroke-linejoin: round; transition: fill .6s ease; }
+.scape .bx .t { fill: var(--sc-top); }
+.scape .bx .l { fill: var(--sc-left); }
+.scape .bx .r { fill: var(--sc-right); }
+.scape .bx.ghost polygon { fill: none; stroke-dasharray: 3 4; }
+.scape .bx.soft .t { fill: color-mix(in oklab, var(--color-accent) 14%, var(--sc-top)); }
+.scape .bx.soft .l { fill: color-mix(in oklab, var(--color-accent) 26%, var(--sc-left)); }
+.scape .bx.soft .r { fill: color-mix(in oklab, var(--color-accent) 36%, var(--sc-right)); }
+.scape .bx.acc .t { fill: color-mix(in oklab, var(--color-accent) 72%, white); }
+.scape .bx.acc .l { fill: var(--color-accent); }
+.scape .bx.acc .r { fill: color-mix(in oklab, var(--color-accent) 62%, black); }
+.scape .shadow { fill: var(--sc-shadow); }
+.scape .ground { fill: var(--sc-ground); }
+.scape .ground-l { fill: var(--sc-ground-left); }
+.scape .ground-r { fill: var(--sc-ground-right); }
+.scape .grid { stroke: var(--sc-grid); }
+.scape .wire { stroke: var(--sc-edge); }
+.scape .link-line { stroke: var(--sc-mute); transition: stroke .6s; }
+.scape .link-line.on { stroke: var(--color-accent); }
+.scape .thread-base { stroke: var(--sc-mute); }
+.scape .thread { stroke: var(--color-accent); transition: stroke-dashoffset 1s cubic-bezier(.45, 0, .2, 1); }
+.scape .head { fill: var(--color-accent); transition: transform 1s cubic-bezier(.45, 0, .2, 1); }
+.scape .head-ring { stroke: var(--color-accent); }
+.scape .fade { transition: opacity .6s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .scape .head-ring { animation: ring 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scape *, .scape .thread, .scape .head { transition: none !important; }
+}
+@keyframes ring { from { transform: scale(.5); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ---- Lab -------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rag-panel { animation: rag-in .2s ease-out; }
+}
+@keyframes rag-in { from { opacity: 0; transform: translateY(3px); } }
+
+/* ---- Command palette ------------------------------------------------------------------------- */
+dialog.palette::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.palette[open] { animation: pop .18s cubic-bezier(.2, .9, .3, 1); }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.985); } }
+
+/* Looping animations pause while their [data-loop] container is off screen (usePauseOffscreen). */
+[data-offscreen], [data-offscreen] *, [data-offscreen]::before, [data-offscreen]::after,
+[data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }
+
+/* A short colour cross-fade while the theme or accent is being switched (class added for ~200ms). */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-fade, .theme-fade * { transition: background-color .15s ease, border-color .15s ease, color .15s ease, fill .15s ease !important; }
+}
