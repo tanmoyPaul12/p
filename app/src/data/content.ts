@@ -165,7 +165,7 @@ export let now: NowItem[] = []
  * and populates the live module exports before the app renders.
  */
 export async function loadPortfolioData(
-  source: string | PortfolioData = '/data/portfolio.json',
+  source: string | PortfolioData = `${import.meta.env?.BASE_URL ?? '/'}data/portfolio.json`,
 ): Promise<PortfolioData> {
   let data: PortfolioData
   if (typeof source === 'string') {
@@ -174,6 +174,10 @@ export async function loadPortfolioData(
       throw new Error(`Failed to load portfolio data from ${source}: ${res.status} ${res.statusText}`)
     }
     data = (await res.json()) as PortfolioData
+    const base = import.meta.env?.BASE_URL ?? '/'
+    if (data.site?.resume?.startsWith('/') && !data.site.resume.startsWith(base)) {
+      data.site.resume = `${base}${data.site.resume.slice(1)}`
+    }
   } else {
     data = source
   }

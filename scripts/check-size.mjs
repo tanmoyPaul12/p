@@ -17,7 +17,7 @@ const LAZY_TOKENIZER = /^(o200k_base|cl100k_base|GptEncoding)-.*\.js$/
 const kb = n => (n / 1000).toFixed(1)
 const gz = file => gzipSync(readFileSync(`static/${file}`), { level: 9 }).length
 const html = readFileSync('index.html', 'utf8')
-const refs = re => [...html.matchAll(re)].map(m => m[1].replace(/^\/static\//, ''))
+const refs = re => [...html.matchAll(re)].map(m => m[1].replace(/^\/(?:p\/)?static\//, ''))
 
 const entry = refs(/<script type="module"[^>]*src="([^"]+)"/g)
 const preloaded = refs(/<link rel="modulepreload"[^>]*href="([^"]+)"/g)

@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 // there (index.html + static/). Old hashed bundles are cleared by the build script.
 export default defineConfig({
   root: 'app',
-  base: '/',
+  base: '/p/',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: '..',

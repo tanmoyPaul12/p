@@ -272,7 +272,7 @@ function Portrait() {
     <span id="portrait" className="portrait relative block aspect-[4/5] w-44 text-accent sm:w-52" tabIndex={0}>
       <span className="portrait-photo absolute inset-[3.5%] overflow-hidden rounded-[10px]">
         <img
-          src="/images/tanmoy.jpg"
+          src={`${import.meta.env.BASE_URL}images/tanmoy.jpg`}
           width={640}
           height={800}
           alt="Tanmoy Paul"
