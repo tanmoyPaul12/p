@@ -289,33 +289,36 @@ function Portrait() {
 
 function Contact() {
   const [copied, setCopied] = useState('')
-  const address = useRef<HTMLAnchorElement>(null)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const copy = async () => {
     window.clearTimeout(timer.current)
     try {
       await navigator.clipboard.writeText(site.email)
-      setCopied('Copied ☺︎')
+      setCopied('Copied to clipboard ☺︎')
     } catch {
-      // No Clipboard API, or permission denied: select the address so it can be copied by hand.
-      const range = document.createRange()
-      if (address.current) range.selectNodeContents(address.current)
-      const sel = window.getSelection()
-      sel?.removeAllRanges()
-      sel?.addRange(range)
-      setCopied('Couldn’t copy automatically. The address is selected: press Ctrl+C (⌘C on a Mac).')
+      setCopied(`Email: ${site.email}`)
     }
     timer.current = window.setTimeout(() => setCopied(''), 4000)
   }
   return (
-    <>
-      <p data-reveal className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <a ref={address} id="contact-email" href={`mailto:${site.email}`} className="p-link font-display text-[clamp(1.25rem,5vw,1.75rem)] font-medium tracking-tight">{site.email}</a>
-        <button type="button" onClick={copy} className="btn btn-secondary btn-sm">Copy<span className="sr-only"> email address</span></button>
+    <div className="flex flex-col items-center">
+      <div className="flex flex-wrap justify-center gap-3">
+        <Sketched as="span" seed={31} pad={4} rad={10}>
+          <a id="contact-email" href={`mailto:${site.email}`} className="btn btn-primary">
+            Send an email <span aria-hidden="true" className="btn-arrow">↗</span>
+          </a>
+        </Sketched>
+        <Sketched as="span" seed={32} pad={4} rad={10}>
+          <button type="button" onClick={copy} className="btn btn-secondary">
+            {copied ? 'Copied ☺︎' : 'Copy email'}
+          </button>
+        </Sketched>
+      </div>
+      <p aria-live="polite" className="mt-3 min-h-4 font-mono text-xs text-mute">
+        {copied || site.email}
       </p>
-      <p aria-live="polite" className="mt-2 min-h-4 text-xs text-mute">{copied}</p>
-    </>
+    </div>
   )
 }
 
@@ -728,15 +731,29 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 pb-24">
-          <Heading id="contact-title">Let’s talk</Heading>
-          <p data-reveal className="mt-6 text-soft">Email is the quickest way to reach me.</p>
-          <Contact />
-          <p data-reveal className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="p-link inline-block py-1">GitHub ↗</a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="p-link inline-block py-1">LinkedIn ↗</a>
-            <a href={site.resume} className="p-link">Résumé (PDF)</a>
-          </p>
+        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 pb-10">
+          <div data-reveal className="rounded-2xl border border-line bg-card/40 px-6 py-10 text-center sm:px-10 sm:py-12">
+            <h2 id="contact-title" className="font-mono text-xs text-mute">Connect</h2>
+            <ul aria-label="Social links" className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.9375rem] sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6">
+              {[
+                ['GitHub', site.github],
+                ['LinkedIn', site.linkedin],
+                ['X', site.twitter],
+                ['Letterboxd', site.letterboxd],
+                ['Medium', site.medium],
+                ['Substack', site.substack],
+              ].map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="p-link inline-block py-1">
+                    {label} ↗<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 border-t border-line pt-6">
+              <Contact />
+            </div>
+          </div>
         </section>
       </main>
       <Footer />

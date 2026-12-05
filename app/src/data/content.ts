@@ -54,6 +54,10 @@ export type SiteInfo = {
   email: string
   github: string
   linkedin: string
+  twitter: string
+  letterboxd: string
+  medium: string
+  substack: string
   resume: string
   source: string
 }
@@ -134,6 +138,10 @@ export let site: SiteInfo = {
   email: '',
   github: '',
   linkedin: '',
+  twitter: '',
+  letterboxd: '',
+  medium: '',
+  substack: '',
   resume: '',
   source: '',
 }
